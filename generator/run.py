@@ -349,6 +349,13 @@ def main():
     )
     report_path = os.path.join(out_dir, "SPAWN_INFO.md")
     write_report(report_path)
+    try:
+        import preview
+
+        lo, hi = preview.render(os.path.join(out_dir, "preview_top.png"))
+        print("preview: y %d..%d" % (lo, hi))
+    except Exception as exc:  # preview is a bonus, never fail the build over it
+        print("preview skipped: %r" % (exc,))
     size = os.path.getsize(schem_path)
     print("schematic: %s" % schem_path)
     print("palette states: %d  blockdata bytes: %d  nbt: %d  file: %.2f MB" % (pal, data_len, raw_len, size / 1048576.0))
