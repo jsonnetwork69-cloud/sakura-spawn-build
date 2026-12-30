@@ -308,7 +308,7 @@ def bench(x0, z0, y0, facing, width=4):
         lput(x0, y0, z0, facing, u, 2, -1, stairs("stone_brick", fwd, "bottom"))
 
 
-def spires(cx_, cz_, base_r, height, seed):
+def spires(cx_, cz_, y0, base_r, height, seed):
     """Calcite / quartz rock spires."""
     rng = random.Random(seed)
     for y in range(height + 1):
@@ -330,7 +330,7 @@ def spires(cx_, cz_, base_r, height, seed):
                     b = "minecraft:white_terracotta"
                 else:
                     b = "minecraft:smooth_quartz"
-                put(cx_ + dx, y, cz_ + dz, b)
+                put(cx_ + dx, y0 + y, cz_ + dz, b)
 
 
 def water_pool(cx_, cz_, r, y_surface, depth=2, rim="stone_brick_slab"):
