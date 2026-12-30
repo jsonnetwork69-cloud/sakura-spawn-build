@@ -200,6 +200,7 @@ def register_sign(x, y, z, lines, color="black", glowing=False):
     body += text("front_text", msgs)
     body += text("back_text", ["", "", "", ""])
     body += b"\x01" + _nbt_str("is_waxed") + struct.pack(">b", 0)
+    body += b"\x00"
     BLOCK_ENTITIES.append(body)
 
 
