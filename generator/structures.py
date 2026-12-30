@@ -147,7 +147,7 @@ def pagoda(cx_, cz_, y0, tiers=3, base_half=5):
         y += h
         roof_rect(cx_, cz_, y, half + 3, half + 3, "dark_prismarine_stairs", "dark_prismarine_slab", "dark_prismarine", upturn=True, rise=3)
         y += 4
-        half = max(2, half - 2)
+        half = max(1, half - 1)
     put(cx_, y, cz_, "minecraft:dark_prismarine")
     put(cx_, y + 1, cz_, "minecraft:gold_block")
     put(cx_, y + 2, cz_, END_ROD_UP)

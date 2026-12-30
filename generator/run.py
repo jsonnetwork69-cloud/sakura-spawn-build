@@ -105,8 +105,8 @@ def build():
     structures.rtp_well(rtp_x, rtp_z, PLAZA)
     flora.torii(rtp_x, rtp_z - 7, PLAZA, "s", hero=False, style="red")
 
-    structures.leaderboards(CX + 11, CZ - 21, PLAZA, "s")
     flatten(CX + 11, CZ - 21, 6, 1, PLAZA, "minecraft:polished_andesite")
+    structures.leaderboards(CX + 11, CZ - 21, PLAZA, "s")
 
     # plaza lantern posts on the spokes
     for deg in (22, 68, 112, 158, 202, 248, 292, 338):

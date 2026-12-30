@@ -299,6 +299,14 @@ FACE_INWARD = {0: "west", 90: "north", 180: "east", 270: "south"}
 FACE_OUTWARD = {0: "east", 90: "south", 180: "west", 270: "north"}
 
 
+def inward_face(theta_deg):
+    th = math.radians(theta_deg)
+    ux, uz = math.cos(th), math.sin(th)
+    if abs(ux) >= abs(uz):
+        return "west" if ux > 0 else "east"
+    return "north" if uz > 0 else "south"
+
+
 def build_radial_stairs(theta_deg, rb, halfw):
     th = math.radians(theta_deg)
     ux, uz = math.cos(th), math.sin(th)
@@ -312,7 +320,7 @@ def build_radial_stairs(theta_deg, rb, halfw):
     n = g_in - g_out
     if n <= 0:
         return
-    facing = FACE_INWARD[theta_deg]
+    facing = inward_face(theta_deg)
     r_start = rb_real - n * 0.5
     for k in range(n - 1):
         rr = r_start + k + 0.5
