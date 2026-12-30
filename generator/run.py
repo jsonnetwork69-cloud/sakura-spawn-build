@@ -202,7 +202,7 @@ def build():
     flora.water_pool(px, pz, 5, terrain.ground_level_xy(px, pz))
     px2, pz2 = polar(92, 120)
     flora.water_pool(px2, pz2, 4, terrain.ground_level_xy(px2, pz2))
-    build_waterfall(polar(88, 60)[0], polar(88, 60)[1])
+    build_waterfall(60)
 
     for (r, deg, base, height) in ((78, 300, 3.0, 16), (96, 200, 3.5, 18), (104, 40, 3.0, 14), (60, 100, 2.5, 12)):
         x, z = polar(r, deg)
@@ -222,24 +222,33 @@ def ground_level_ok(x, z, y):
     return terrain.ground_level_xy(x, z) == y
 
 
-def build_waterfall(x, z):
-    """Carve a channel from the rim to a cliff-edge fall."""
-    y = terrain.ground_level_xy(x, z)
-    for k in range(0, 14):
-        for dx in (-1, 0, 1):
-            xx = x + dx
-            zz = z - k
-            put(xx, y, zz, "minecraft:water[level=0]")
-            put(xx, y - 1, zz, "minecraft:stone_bricks")
-            put(xx, y - 2, zz, "minecraft:stone_bricks")
-            for up in range(1, 4):
-                if GRID[(y + up) * STRIDE_Y + zz * W + xx] != 0:
-                    puti(xx, y + up, zz, 0)
-    # falling column down the cliff face
-    for drop in range(1, 34):
-        put(x, y - 1 - drop, z - 13, "minecraft:water[level=0]")
-        put(x - 1, y - 1 - drop, z - 13, "minecraft:water[level=0]")
-        put(x + 1, y - 1 - drop, z - 13, "minecraft:water[level=0]")
+def build_waterfall(deg=60):
+    """A spring run on the outer terrace and a fall pouring off the island rim."""
+    th = math.radians(deg)
+    ux, uz = math.cos(th), math.sin(th)
+    radius = terrain.island_radius(th)
+    r = radius - 9.0
+    while r < radius + 1.5:
+        x = int(round(CX + ux * r))
+        z = int(round(CZ + uz * r))
+        gy = terrain.ground_level_xy(x, z)
+        for d in (-1, 0, 1):
+            px = int(round(CX + ux * r - uz * d))
+            pz = int(round(CZ + uz * r + ux * d))
+            put(px, gy, pz, "minecraft:water[level=0]")
+            put(px, gy - 1, pz, "minecraft:stone_bricks")
+            put(px, gy - 2, pz, "minecraft:stone_bricks")
+            for up in (1, 2, 3):
+                puti(px, gy + up, pz, 0)
+        r += 0.5
+    x = int(round(CX + ux * (radius + 2.0)))
+    z = int(round(CZ + uz * (radius + 2.0)))
+    top = terrain.ground_level_xy(int(round(CX + ux * (radius - 2))), int(round(CZ + uz * (radius - 2))))
+    for y in range(10, top + 1):
+        for d in (-1, 0, 1):
+            px = int(round(x - uz * d))
+            pz = int(round(z + ux * d))
+            put(px, y, pz, "minecraft:water[level=0]")
 
 
 def plant_trees():

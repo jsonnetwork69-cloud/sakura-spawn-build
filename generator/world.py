@@ -20,6 +20,7 @@ STATE_ID = {"minecraft:air": 0}
 GRID = array("H", [0]) * TOTAL
 
 FIX_FENCES = []  # (x, y, z, material) resolved once the build is complete
+FENCE_MAT = {}
 BLOCK_ENTITIES = []  # (x, y, z, nbt payload bytes)
 MARKERS = []  # (label, x, y, z, note)
 
@@ -30,12 +31,18 @@ def sid(state):
         i = len(STATES)
         STATE_ID[state] = i
         STATES.append(state)
+        if state.startswith("minecraft:cherry_fence[") or state.startswith("minecraft:iron_bars["):
+            FENCE_MAT[i] = state.split("[")[0].replace("minecraft:", "")
     return i
 
 
 def put(x, y, z, state):
     if 0 <= x < W and 0 <= y < H and 0 <= z < L:
-        GRID[x + z * W + y * STRIDE_Y] = state if isinstance(state, int) else sid(state)
+        i = state if isinstance(state, int) else sid(state)
+        GRID[x + z * W + y * STRIDE_Y] = i
+        mat = FENCE_MAT.get(i)
+        if mat is not None:
+            FIX_FENCES.append((x, y, z, mat))
 
 
 def puti(x, y, z, i):
