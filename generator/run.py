@@ -151,7 +151,7 @@ def build():
     for dx in range(-5, 6):
         put(CX + dx, pod_y, CZ - 34, "minecraft:stone_brick_slab[type=bottom,waterlogged=false]")
 
-    structures.torii(CX, CZ - 35, pod_y, "s", hero=True, style="red")
+    flora.torii(CX, CZ - 35, pod_y, "s", hero=True, style="red")
     structures.hall(CX, CZ - 45, pod_y + 1, 7, 4, facing="s", height=7)
     structures.pagoda(CX - 8, CZ - 46, pod_y + 1, tiers=3, base_half=3)
     structures.pagoda(CX + 8, CZ - 46, pod_y + 1, tiers=3, base_half=3)
@@ -222,6 +222,13 @@ def ground_level_ok(x, z, y):
     return terrain.ground_level_xy(x, z) == y
 
 
+def surface_y(x, z):
+    for y in range(min(H - 2, 96), 0, -1):
+        if GRID[y * STRIDE_Y + z * W + x] != 0:
+            return y
+    return 0
+
+
 def build_waterfall(deg=60):
     """A spring run on the outer terrace and a fall pouring off the island rim."""
     th = math.radians(deg)
@@ -231,7 +238,7 @@ def build_waterfall(deg=60):
     while r < radius + 1.5:
         x = int(round(CX + ux * r))
         z = int(round(CZ + uz * r))
-        gy = terrain.ground_level_xy(x, z)
+        gy = surface_y(x, z)
         for d in (-1, 0, 1):
             px = int(round(CX + ux * r - uz * d))
             pz = int(round(CZ + uz * r + ux * d))
@@ -243,9 +250,9 @@ def build_waterfall(deg=60):
         r += 0.5
     x = int(round(CX + ux * (radius + 2.0)))
     z = int(round(CZ + uz * (radius + 2.0)))
-    top = terrain.ground_level_xy(int(round(CX + ux * (radius - 2))), int(round(CZ + uz * (radius - 2))))
+    top = surface_y(int(round(CX + ux * (radius - 2))), int(round(CZ + uz * (radius - 2))))
     for y in range(10, top + 1):
-        for d in (-1, 0, 1):
+        for d in (-2, -1, 0, 1, 2):
             px = int(round(x - uz * d))
             pz = int(round(z + ux * d))
             put(px, y, pz, "minecraft:water[level=0]")
