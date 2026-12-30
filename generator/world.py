@@ -111,10 +111,14 @@ def hash3(x, y, z, seed=0):
 
 # ---------------------------------------------------------------- block states
 def stairs(mat, facing, half="bottom"):
+    if not mat.endswith("stairs"):
+        mat = mat + "_stairs"
     return "minecraft:%s[facing=%s,half=%s,shape=straight,waterlogged=false]" % (mat, facing, half)
 
 
 def slab(mat, typ="bottom"):
+    if not mat.endswith("slab"):
+        mat = mat + "_slab"
     return "minecraft:%s[type=%s,waterlogged=false]" % (mat, typ)
 
 

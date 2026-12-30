@@ -18,6 +18,7 @@ from world import (
     CZ,
     GRID,
     L,
+    MARKERS,
     STRIDE_Y,
     W,
     candle,
@@ -264,8 +265,8 @@ def crate_shrine(x0, z0, y0, facing, tier_index):
 
 
 DIRMAP_BACK = {"n": "south", "s": "north", "e": "west", "w": "east"}
-DIRMAP_SIDE = {"n": "east", "s": "west", "e": "south", "e": "north"}
-DIRMAP_SIDE_REV = {"n": "west", "s": "east", "e": "north", "e": "west"}
+DIRMAP_SIDE = {"n": "east", "s": "west", "e": "south", "w": "north"}
+DIRMAP_SIDE_REV = {"n": "west", "s": "east", "e": "north", "w": "south"}
 
 
 # ---------------------------------------------------------------- NPC booths
@@ -319,7 +320,7 @@ def stall(x0, z0, y0, facing, color):
         c = color if u % 2 == 0 else "white"
         for w in (0, 1, 2):
             lput(x0, y0, z0, facing, u, 5, w, "minecraft:%s_wool" % c)
-        lput(x0, y0, z0, facing, u, 5, 2, stairs("%s_wool" % c, fwd))
+        lput(x0, y0, z0, facing, u, 5, 2, stairs("cherry_stairs", fwd))
     lput(x0, y0, z0, facing, 1, 2, 1, "minecraft:barrel[facing=up,open=false]")
     lput(x0, y0, z0, facing, 2, 2, 1, "minecraft:chest[facing=%s,type=single,waterlogged=false]" % fwd)
     lput(x0, y0, z0, facing, 1, 2, 2, "minecraft:poppy")
@@ -520,7 +521,7 @@ def pinata_party(cx_, cz_, y0):
         c = "pink_wool" if u % 2 == 0 else "white_wool"
         for w in (0, 1, 2):
             put(bx + u, y0 + 5, bz + w, "minecraft:%s" % c)
-        put(bx + u, y0 + 5, bz + 2, stairs(c, "south"))
+        put(bx + u, y0 + 5, bz + 2, stairs("cherry_stairs", "south"))
         if u % 2 == 0:
             put(bx + u, y0 + 4, bz + 2, wall_banner("pink", "south"))
         else:
