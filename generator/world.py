@@ -240,7 +240,9 @@ def resolve_connectors():
         "minecraft:moss_carpet",
         "minecraft:glow_lichen",
     )
-    for (x, y, z, mat) in FIX_FENCES:
+    items = FIX_FENCES[:]
+    FIX_FENCES.clear()
+    for (x, y, z, mat) in items:
         conn = {"north": False, "east": False, "south": False, "west": False}
         for name, dx, dz in (("north", 0, -1), ("east", 1, 0), ("south", 0, 1), ("west", -1, 0)):
             nid = geti(x + dx, y, z + dz)
